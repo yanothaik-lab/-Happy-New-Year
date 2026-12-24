@@ -17,22 +17,29 @@ button,select,textarea,input{font:inherit;color:var(--t)}
 button{cursor:pointer;padding:10px 14px;border:2px solid var(--g2);border-radius:12px;background:#fff;font-weight:700;color:var(--g)}
 button.on{background:linear-gradient(135deg,#198754,#0f5132);color:#fff;border-color:#0f5132}
 button.main{background:linear-gradient(135deg,#dc3545,#b02a37);color:#fff;border:0;width:100%;padding:14px;font-size:1.1rem;box-shadow:0 4px 12px rgba(176,42,55,.3)}
+button.next{background:linear-gradient(135deg,#f5b301,#e85d04);box-shadow:0 4px 12px rgba(232,93,4,.3)}
+button.back{width:100%;margin-top:10px}
 button:disabled{opacity:.6}
 select,textarea,input{width:100%;padding:10px;border:1.5px solid var(--bd);border-radius:10px;background:#fff;font-size:16px}
 section{background:#fff;padding:16px;margin-bottom:14px;border-radius:16px;box-shadow:0 4px 14px rgba(15,81,50,.08);border-top:5px solid var(--g2)}
 section.ny{border-top-color:var(--y)}section.xm{border-top-color:var(--r)}
 h2,h3{color:var(--g);margin:6px 0}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.stp{padding:10px 6px;border-radius:12px;text-align:center;font-weight:700;background:#fff;border:2px dashed #c9d3ce;color:var(--m)}
+.stp.ny.on{background:linear-gradient(135deg,#f5b301,#e85d04);color:#fff;border:2px solid #e85d04}
+.stp.xm.on{background:linear-gradient(135deg,#198754,#b02a37);color:#fff;border:2px solid #b02a37}
+.stp.done{background:#ecfdf5;color:#065f46;border:2px solid #6ee7b7}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.tab{padding:12px 8px;border-radius:14px;font-weight:700;font-size:1rem}
+.tab{padding:12px 8px;border-radius:14px;font-weight:700}
 .tab.ny{border-color:var(--y);color:#8a5a00;background:#fff8e1}
 .tab.xm{border-color:var(--r);color:var(--r);background:#fdecee}
 .tab.ny.on{background:linear-gradient(135deg,#f5b301,#e85d04);color:#fff;border-color:#e85d04}
 .tab.xm.on{background:linear-gradient(135deg,#198754,#b02a37);color:#fff;border-color:#b02a37}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 label.f{font-weight:600;display:block;margin-bottom:4px}
-.secT{background:linear-gradient(90deg,#e9f7ef,#fff);border-left:5px solid var(--g2);padding:8px 12px;border-radius:8px;color:var(--g);font-weight:700;margin:20px 0 6px}
-.xm .secT{background:linear-gradient(90deg,#fdecee,#fff);border-left-color:var(--r);color:var(--r)}
+.secT{border-left:5px solid var(--g2);padding:8px 12px;border-radius:8px;font-weight:700;margin:20px 0 6px}
 .ny .secT{background:linear-gradient(90deg,#fff3cd,#fff);border-left-color:var(--y);color:#8a5a00}
+.xm .secT{background:linear-gradient(90deg,#fdecee,#fff);border-left-color:var(--r);color:var(--r)}
 .hint{font-size:.9rem;color:var(--m);background:#f6f8f7;padding:6px 10px;border-radius:8px}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .legend span{padding:2px 10px;border-radius:999px;color:#fff;font-size:.85rem}
@@ -43,7 +50,7 @@ label.f{font-weight:600;display:block;margin-bottom:4px}
 .s.s6{grid-template-columns:repeat(6,1fr)}
 .s label{position:relative;cursor:pointer}
 .s input{position:absolute;opacity:0;width:1px;height:1px}
-.s span{display:flex;align-items:center;justify-content:center;min-height:46px;border:2px solid #d5ddd9;border-radius:12px;font-weight:700;font-size:1.1rem;background:#fff;transition:.15s;user-select:none;text-align:center}
+.s span{display:flex;align-items:center;justify-content:center;min-height:46px;border:2px solid #d5ddd9;border-radius:12px;font-weight:700;font-size:1.1rem;background:#fff;user-select:none;text-align:center}
 .s span.v0{font-size:.72rem;line-height:1.15;padding:2px}
 .s input:checked+.v5,.legend .c5{background:#15803d;border-color:#15803d;color:#fff}
 .s input:checked+.v4,.legend .c4{background:#65a30d;border-color:#65a30d;color:#fff}
@@ -51,7 +58,6 @@ label.f{font-weight:600;display:block;margin-bottom:4px}
 .s input:checked+.v2,.legend .c2{background:#f97316;border-color:#f97316;color:#fff}
 .s input:checked+.v1,.legend .c1{background:#dc2626;border-color:#dc2626;color:#fff}
 .s input:checked+.v0{background:#6b7280;border-color:#6b7280;color:#fff}
-.s input:focus-visible+span{outline:3px solid #93c5fd}
 .msg{color:var(--r);font-weight:600;text-align:center;margin-top:8px}
 .qbar{background:#fff7ed;border:1.5px solid #fdba74;color:#9a3412;padding:10px 12px;border-radius:12px;margin-bottom:12px;font-weight:600}
 .okbox{background:#ecfdf5;border:1.5px solid #6ee7b7;color:#065f46;padding:12px;border-radius:12px;font-weight:600}
@@ -64,6 +70,7 @@ label.f{font-weight:600;display:block;margin-bottom:4px}
 .kpi b{display:block;font-size:1.6rem}
 .kpi.ny{background:#fff3cd;color:#8a5a00}.kpi.xm{background:#fdecee;color:var(--r)}
 .note{font-size:.88rem;color:var(--m)}
+.c{text-align:center}
 .wrap{overflow-x:auto}
 table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
 th,td{border:1px solid #9aa9a1;padding:5px 8px;text-align:center}
@@ -71,7 +78,7 @@ td:first-child{text-align:left}
 th{background:#e9f7ef;color:var(--g)}
 tr.sum td{background:#f6faf8;font-weight:700}
 .head{text-align:center;font-weight:700;border-bottom:3px solid var(--g);padding-bottom:8px;margin-bottom:8px}
-@media(max-width:520px){.grid{grid-template-columns:1fr}.s span{min-height:44px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.s span{min-height:44px}.stp{font-size:.9rem}}
 @media print{header,nav,.tools,.qbar,#cfg{display:none!important}body{background:#fff}section{box-shadow:none;border:0;padding:0}th{background:#eee!important;color:#000}}
 </style></head><body>
 <header>
@@ -102,13 +109,15 @@ sec:[['ด้านสถานที่และการอำนวยคว�
 ['ด้านภาพรวม',['ความพึงพอใจในภาพรวมของกิจกรรม']]]}};
 const ROLES=['ผู้บริหาร','ครู','นักเรียน'],SEX=['ชาย','หญิง'];
 
-// ===== วางลิงก์เว็บแอป Apps Script (ลงท้ายด้วย /exec) ระหว่างเครื่องหมาย ' ' =====
+// ===== ลิงก์เว็บแอป Apps Script (ลงท้ายด้วย /exec) =====
 const API='https://script.google.com/macros/s/AKfycbx-cuatgZPTnDVStuhbUlO_vZLWLBbv0WBna5dXkG2Kv6HxsyheiAKOLwknyrA-h07wSg/exec';
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
-let ev='xm',cur='f',rows=[],loaded=false;
+const ICON={ny:'🎍',xm:'🎄'};
+let ev='ny',cur='f',rows=[],loaded=false;
 
 /* ===== เชื่อมต่อ Google Apps Script ===== */
 async function call(fn,arg){
@@ -124,7 +133,7 @@ async function call(fn,arg){
   finally{clearTimeout(tm)}
 }
 
-/* ===== คิวส่งข้อมูล: ไม่หายแม้เน็ตหลุดหรือคนใช้พร้อมกันมาก ===== */
+/* ===== คิวส่งข้อมูล (ไม่หายแม้เน็ตหลุด/คนใช้พร้อมกันมาก) ===== */
 const getQ=()=>JSON.parse(localStorage.getItem('okq_queue')||'[]');
 const setQ=q=>localStorage.setItem('okq_queue',JSON.stringify(q));
 let flushing=false;
@@ -138,56 +147,90 @@ async function flush(){
         try{await call('saveResponse',d);done=true}
         catch(x){if(x==='bad'){done=true;break}status(true);await sleep(Math.min(15000,2000*2**t)+Math.random()*3000)}
       }
-      if(!done)break;               // จะลองใหม่อัตโนมัติทุก 15 วินาที
+      if(!done)break;
       setQ(getQ().filter(x=>x.id!==d.id));status();
     }
   }finally{flushing=false;status()}
 }
 function status(busy){
   const n=getQ().length,b=$('qbar'),s=$('sst');
-  if(!n){b.className='qbar hide';if(s)s.innerHTML='<div class="okbox">✅ ส่งข้อมูลถึงระบบเรียบร้อยแล้ว</div>';return}
-  b.className='qbar';b.innerHTML=`⏳ มีแบบประเมินจากเครื่องนี้รอส่ง ${n} รายการ ระบบกำลังส่งให้อัตโนมัติ`;
+  if(!n){b.className='qbar hide';if(s)s.innerHTML='<div class="okbox">✅ ส่งข้อมูลทั้ง 2 กิจกรรมถึงระบบเรียบร้อยแล้ว</div>';return}
+  b.className='qbar';b.innerHTML=`⏳ มีข้อมูลจากเครื่องนี้รอส่ง ${n} รายการ ระบบกำลังส่งให้อัตโนมัติ`;
   if(s)s.innerHTML=`<div class="wait">⏳ กำลังส่งข้อมูล${busy?' (มีผู้ใช้งานพร้อมกันจำนวนมาก ระบบกำลังลองใหม่)':''}<br>กรุณาอย่าปิดหน้านี้จนกว่าจะขึ้น ✅</div>`;
 }
 
-/* ===== หน้าหลัก ===== */
-function tabs(){return`<div class="tabs">${Object.keys(EV).map(k=>`<button class="tab ${k} ${k==ev?'on':''}" onclick="ev='${k}';draw()">${k=='ny'?'🎍 ':'🎄 '}${EV[k].name}</button>`).join('')}</div>`}
+/* ===== สลับหน้า ===== */
 function page(p){cur=p;draw();if(p=='a'&&!loaded&&sessionStorage.getItem('apw')){$('pw').value=sessionStorage.getItem('apw');enter()}}
 function draw(){$('nf').className=cur=='f'?'on':'';$('na').className=cur=='a'?'on':'';
   if(cur=='f')form();else if(loaded)report();else login();scrollTo(0,0)}
 
-function form(){const e=EV[ev];let n=0;
-$('app').innerHTML=`${tabs()}
-<section class="${ev}"><h2>${ev=='ny'?'🎍':'🎄'} ${e.name}</h2><b>${e.proj}</b><br>${e.date} ณ ${e.place}
-<h3>วัตถุประสงค์</h3><ol>${e.obj.map(o=>`<li>${o}</li>`).join('')}</ol></section>
-<section class="${ev}"><h3>ส่วนที่ 1 ข้อมูลผู้ตอบ</h3>
-<div class="grid"><div><label class="f">เพศ *</label><select id="sex"><option value="">-- เลือก --</option>${SEX.map(x=>`<option>${x}</option>`).join('')}</select></div>
-<div><label class="f">สถานะ *</label><select id="role"><option value="">-- เลือก --</option>${ROLES.map(x=>`<option>${x}</option>`).join('')}</select></div></div></section>
-<section class="${ev}"><h3>ส่วนที่ 2 ระดับความพึงพอใจ</h3>
-<div class="legend"><span class="c5">5 มากที่สุด</span><span class="c4">4 มาก</span><span class="c3">3 ปานกลาง</span><span class="c2">2 น้อย</span><span class="c1">1 น้อยที่สุด</span></div>
-${e.sec.map(s=>`<div class="secT">${s[0]}</div>`+(s[2]?'<p class="hint">สำหรับครูที่ปรึกษาและนักเรียน ผู้ที่ไม่ได้ร่วมให้เลือก “ไม่ได้ร่วม” (ผู้บริหารข้ามได้)</p>':'')+
-s[1].map(q=>{n++;const vals=s[2]?[5,4,3,2,1,0]:[5,4,3,2,1];return`<div class="q" id="qq${n}"><div class="qt">${n}. ${q}</div><div class="s ${s[2]?'s6':''}">${vals.map(v=>`<label><input type="radio" name="q${n}" value="${v}"><span class="v${v}">${v||'ไม่ได้ร่วม'}</span></label>`).join('')}</div></div>`}).join('')).join('')}
-<h3 style="margin-top:18px">ส่วนที่ 3 ข้อเสนอแนะ</h3><textarea id="com" rows="3" maxlength="1000" placeholder="พิมพ์ข้อเสนอแนะ (ไม่บังคับ)"></textarea>
-<p><button class="main" id="send" onclick="send(${n})">ส่งแบบประเมิน 🎁</button></p><div id="msg" class="msg" role="alert"></div></section>`;
-$('app').addEventListener('change',e=>{const q=e.target.closest('.q');if(q)q.classList.remove('miss')},{once:false});
+/* ===== แบบประเมิน (2 ขั้นตอน) ===== */
+const LEGEND='<div class="legend"><span class="c5">5 มากที่สุด</span><span class="c4">4 มาก</span><span class="c3">3 ปานกลาง</span><span class="c2">2 น้อย</span><span class="c1">1 น้อยที่สุด</span></div>';
+function qHtml(k){let n=0;
+  return EV[k].sec.map(s=>`<div class="secT">${s[0]}</div>`+
+    (s[2]?'<p class="hint">สำหรับครูที่ปรึกษาและนักเรียน ผู้ที่ไม่ได้ร่วมให้เลือก “ไม่ได้ร่วม” (ผู้บริหารข้ามได้)</p>':'')+
+    s[1].map(q=>{n++;const vals=s[2]?[5,4,3,2,1,0]:[5,4,3,2,1];
+      return`<div class="q" id="${k}q${n}"><div class="qt">${n}. ${q}</div><div class="s ${s[2]?'s6':''}">${vals.map(v=>`<label><input type="radio" name="${k}${n}" value="${v}"><span class="v${v}">${v||'ไม่ได้ร่วม'}</span></label>`).join('')}</div></div>`}).join('')).join('')}
+function evBlock(k){const e=EV[k];
+  return`<section class="${k}"><h2>${ICON[k]} ${e.name}</h2><b>${e.proj}</b><br>${e.date} ณ ${e.place}
+  <h3>วัตถุประสงค์</h3><ol>${e.obj.map(o=>`<li>${o}</li>`).join('')}</ol></section>
+  <section class="${k}"><h3>ระดับความพึงพอใจ: ${e.name}</h3>${LEGEND}${qHtml(k)}
+  <h3 style="margin-top:18px">ข้อเสนอแนะ ${e.name} (ไม่บังคับ)</h3><textarea id="${k}com" rows="3" maxlength="1000" placeholder="พิมพ์ข้อเสนอแนะ"></textarea></section>`}
+
+function setStep(s){
+  $('p1').classList.toggle('hide',s!=1);$('p2').classList.toggle('hide',s!=2);
+  $('st1').className='stp ny '+(s==1?'on':'done');$('st2').className='stp xm '+(s==2?'on':'');
+  $('st1').innerHTML=s==1?'ขั้นที่ 1/2 🎍 ปีใหม่':'✅ ขั้นที่ 1 ปีใหม่ (เสร็จแล้ว)';
+  $('steps').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function form(){
+  $('app').innerHTML=`
+  <div class="steps" id="steps"><div id="st1" class="stp ny on">ขั้นที่ 1/2 🎍 ปีใหม่</div><div id="st2" class="stp xm">ขั้นที่ 2/2 🎄 คริสต์มาส</div></div>
+  <div id="p1">
+    <section><h3>ข้อมูลผู้ตอบ</h3>
+    <div class="grid"><div><label class="f">เพศ *</label><select id="sex"><option value="">-- เลือก --</option>${SEX.map(x=>`<option>${x}</option>`).join('')}</select></div>
+    <div><label class="f">สถานะ *</label><select id="role"><option value="">-- เลือก --</option>${ROLES.map(x=>`<option>${x}</option>`).join('')}</select></div></div></section>
+    ${evBlock('ny')}
+    <section class="ny"><button class="main next" onclick="next()">ถัดไป: ทำแบบประเมินกิจกรรมวันคริสต์มาส ➜</button>
+    <p class="note c">ยังไม่ได้ส่ง ต้องทำแบบประเมินกิจกรรมวันคริสต์มาสต่อ แล้วจึงส่งพร้อมกันทั้ง 2 กิจกรรม</p><div id="msg1" class="msg" role="alert"></div></section>
+  </div>
+  <div id="p2" class="hide">
+    ${evBlock('xm')}
+    <section class="xm"><button class="main" id="send" onclick="send()">ส่งแบบประเมินทั้ง 2 กิจกรรม 🎁</button>
+    <button class="back" onclick="setStep(1)">⬅ กลับไปแก้แบบประเมินกิจกรรมวันขึ้นปีใหม่</button><div id="msg2" class="msg" role="alert"></div></section>
+  </div>`;
 }
 
-function send(n){
-  const sex=$('sex').value,role=$('role').value,m=$('msg');
-  if(!sex||!role){m.textContent='กรุณาเลือกเพศและสถานะ';$('sex').scrollIntoView({behavior:'smooth',block:'center'});return}
-  const flags=EV[ev].sec.flatMap(s=>s[1].map(()=>!!s[2])),a=[],miss=[];
-  for(let i=1;i<=n;i++){
-    const x=document.querySelector(`[name=q${i}]:checked`),el=$('qq'+i);
-    if(x){a.push(+x.value);el.classList.remove('miss');continue}
-    if(role=='ผู้บริหาร'&&flags[i-1]){a.push(0);el.classList.remove('miss');continue}
-    a.push(null);miss.push(i);el.classList.add('miss');
-  }
-  if(miss.length){m.textContent=`ยังไม่ได้ตอบ ${miss.length} ข้อ (ไฮไลต์สีแดง)`;$('qq'+miss[0]).scrollIntoView({behavior:'smooth',block:'center'});return}
+function collect(k){const role=$('role').value,a=[],miss=[];let n=0;
+  EV[k].sec.forEach(s=>s[1].forEach(()=>{n++;
+    const x=document.querySelector(`[name="${k}${n}"]:checked`),el=$(k+'q'+n);
+    if(x){a.push(+x.value);el.classList.remove('miss')}
+    else if(role=='ผู้บริหาร'&&s[2]){a.push(0);el.classList.remove('miss')}
+    else{a.push(null);miss.push(n);el.classList.add('miss')}
+  }));
+  return{a,miss}}
+
+function checkStep1(){const m=$('msg1');
+  if(!$('sex').value||!$('role').value){m.textContent='กรุณาเลือกเพศและสถานะ';$('sex').scrollIntoView({behavior:'smooth',block:'center'});return false}
+  const r=collect('ny');
+  if(r.miss.length){m.textContent=`กิจกรรมปีใหม่ยังไม่ได้ตอบ ${r.miss.length} ข้อ (ข้อ ${r.miss.join(', ')})`;$('nyq'+r.miss[0]).scrollIntoView({behavior:'smooth',block:'center'});return false}
+  m.textContent='';return true}
+
+function next(){if(checkStep1())setStep(2)}
+
+function send(){const m=$('msg2');
   if(!API){m.textContent='ระบบยังไม่ได้ตั้งค่าลิงก์ API กรุณาแจ้งผู้ดูแล';return}
+  if(!checkStep1()){setStep(1);checkStep1();return}
+  const ny=collect('ny'),xm=collect('xm');
+  if(xm.miss.length){m.textContent=`กิจกรรมคริสต์มาสยังไม่ได้ตอบ ${xm.miss.length} ข้อ (ข้อ ${xm.miss.join(', ')})`;$('xmq'+xm.miss[0]).scrollIntoView({behavior:'smooth',block:'center'});return}
   $('send').disabled=true;
-  const q=getQ();q.push({id:uid(),time:new Date().toISOString(),ev,sex,role,com:$('com').value.trim().slice(0,1000),a});setQ(q);
-  $('app').innerHTML=`<section class="${ev}" style="text-align:center"><div style="font-size:2.5rem">🎄🎍🎁</div><h2>ขอบคุณที่ร่วมตอบแบบประเมินค่ะ</h2>
-  <div id="sst"></div><p class="note">เครื่องนี้ใช้ตอบแบบประเมินคนถัดไปได้ทันที</p><button onclick="draw()">ตอบแบบประเมินคนถัดไป</button></section>`;
+  const g=uid(),base={time:new Date().toISOString(),sex:$('sex').value,role:$('role').value},q=getQ();
+  q.push({...base,id:g+'-ny',ev:'ny',com:$('nycom').value.trim().slice(0,1000),a:ny.a});
+  q.push({...base,id:g+'-xm',ev:'xm',com:$('xmcom').value.trim().slice(0,1000),a:xm.a});
+  setQ(q);
+  $('app').innerHTML=`<section style="text-align:center;padding:28px 16px"><div style="font-size:2.5rem">🎍🎄🎁</div>
+  <h2>ขอบคุณที่ร่วมตอบแบบประเมินทั้ง 2 กิจกรรม</h2><div id="sst"></div>
+  <p class="note">เครื่องนี้ใช้ตอบแบบประเมินคนถัดไปได้ทันที</p><button onclick="draw()">ตอบแบบประเมินคนถัดไป</button></section>`;
   scrollTo(0,0);status();flush();
 }
 
@@ -208,39 +251,53 @@ function stat(v){v=v.map(Number).filter(x=>x>0);if(!v.length)return['-','-','-']
 const tr=(c,t='td',cl='')=>`<tr class="${cl}">${c.map(x=>`<${t}>${x}</${t}>`).join('')}</tr>`;
 const table=b=>`<div class="wrap"><table>${b}</table></div>`;
 
-function report(){const e=EV[ev],R=rows.filter(r=>r.ev==ev),N=R.length,cnt=k=>rows.filter(r=>r.ev==k).length;
-let h=`<div class="tools">${tabs()}<div class="bar"><button onclick="reload()">🔄 ดึงข้อมูลล่าสุด</button><button onclick="print()">🖨 พิมพ์ / PDF</button><button onclick="word()">📄 Word</button><button onclick="csv()">📊 CSV</button><button onclick="logout()">ออกจากระบบ</button></div>
-<div class="kpis"><div class="kpi ny"><b>${cnt('ny')}</b>ผู้ตอบ ปีใหม่</div><div class="kpi xm"><b>${cnt('xm')}</b>ผู้ตอบ คริสต์มาส</div><div class="kpi"><b>${rows.length}</b>รวมทั้งหมด</div></div>
-<p class="note">ข้อมูล ณ ${new Date().toLocaleString('th-TH')}</p></div><section id="rep" class="${ev}">`;
-h+=`<div class="head">ผลการวิเคราะห์ข้อมูล<br>การสอบถามความพึงพอใจ/ความคิดเห็น<br>ในการจัด${e.proj}/${e.name}<br>โรงเรียนองครักษ์ ปีการศึกษา 2569</div>`;
-if(!N){$('app').innerHTML=h+'<p>ยังไม่มีผู้ตอบกิจกรรมนี้</p></section>';return}
-const pct=c=>(c*100/N).toFixed(2);
-h+=`<h3>ส่วนที่ 1 ข้อมูลผู้ตอบแบบประเมิน (${N} คน)</h3>`+table(tr(['สถานะ',...SEX,'รวม','ร้อยละ'],'th')+ROLES.map(o=>{const g=R.filter(r=>r.role==o);return tr([o,...SEX.map(s=>g.filter(r=>r.sex==s).length),g.length,pct(g.length)])}).join('')+tr(['รวม',...SEX.map(s=>R.filter(r=>r.sex==s).length),N,'100.00'],'td','sum')+tr(['ร้อยละ',...SEX.map(s=>pct(R.filter(r=>r.sex==s).length)),'100.00','']));
-h+=`<h3>ส่วนที่ 2 ผลการประเมินความคิดเห็น</h3>`;
-let i=0,all=[],body=tr(['รายการประเมิน','x̄','S.D.','ผลการประเมิน'],'th'),sum=[];
-e.sec.forEach(s=>{let sv=[];body+=`<tr><th colspan="4" style="text-align:left">${s[0]}</th></tr>`;
-  s[1].forEach(q=>{const k=i,v=R.map(r=>+(r.a||[])[k]||0);i++;sv.push(...v);body+=tr([i+'. '+q,...stat(v)])});
-  all.push(...sv);const st=stat(sv);sum.push([s[0],st]);body+=tr(['รวม'+s[0],...st],'td','sum')});
-const T=stat(all);h+=table(body+tr(['<b>รวมทุกด้าน</b>',...T],'td','sum'));
-h+='<h3>เปรียบเทียบตามสถานะผู้ตอบ</h3>'+table(tr(['สถานะ','จำนวน','x̄','S.D.','ผลการประเมิน'],'th')+ROLES.map(o=>{const g=R.filter(r=>r.role==o);return tr([o,g.length,...stat(g.flatMap(r=>(r.a||[]).map(Number)))])}).join(''));
-h+='<h3>เปรียบเทียบตามเพศ</h3>'+table(tr(['เพศ','จำนวน','x̄','S.D.','ผลการประเมิน'],'th')+SEX.map(o=>{const g=R.filter(r=>r.sex==o);return tr([o,g.length,...stat(g.flatMap(r=>(r.a||[]).map(Number)))])}).join(''));
-const best=sum.filter(x=>x[1][0]!='-').sort((a,b)=>b[1][0]-a[1][0]),o=(sum.find(x=>x[0].includes('วัตถุประสงค์'))||['',['-','-','-']])[1];
-h+=`<h3>สรุปผลการวิเคราะห์</h3><p>ผู้ตอบแบบประเมินทั้งหมด ${N} คน ความพึงพอใจภาพรวมอยู่ในระดับ${T[2]} (x̄ = ${T[0]}, S.D. = ${T[1]})`+
-(best.length?` ด้านที่มีค่าเฉลี่ยสูงสุดคือ${best[0][0]} (x̄ = ${best[0][1][0]}) และต่ำสุดคือ${best.at(-1)[0]} (x̄ = ${best.at(-1)[1][0]})`:'')+
-` ด้านการบรรลุวัตถุประสงค์อยู่ในระดับ${o[2]} (x̄ = ${o[0]}, S.D. = ${o[1]})</p>
-<h3>ส่วนที่ 3 ข้อเสนอแนะ</h3><ul>${R.filter(r=>String(r.com??'').trim()).map(r=>`<li>${esc(r.com)} (${esc(r.role)})</li>`).join('')||'<li>ไม่มีข้อเสนอแนะ</li>'}</ul>
-<p class="note">เกณฑ์แปลผล: 4.51–5.00 มากที่สุด, 3.51–4.50 มาก, 2.51–3.50 ปานกลาง, 1.51–2.50 น้อย, 1.00–1.50 น้อยที่สุด</p></section>`;
-$('app').innerHTML=h}
+function report(){
+  const e=EV[ev],R=rows.filter(r=>r.ev==ev),N=R.length,cnt=k=>rows.filter(r=>r.ev==k).length;
+  let h=`<div class="tools"><div class="tabs">${['ny','xm'].map(k=>`<button class="tab ${k} ${k==ev?'on':''}" onclick="ev='${k}';report()">${ICON[k]} สรุปผล${EV[k].name}</button>`).join('')}</div>
+  <div class="bar"><button onclick="reload()">🔄 ดึงข้อมูลล่าสุด</button><button onclick="print()">🖨 พิมพ์ / PDF</button><button onclick="word()">📄 Word</button><button onclick="csv()">📊 CSV</button><button onclick="logout()">ออกจากระบบ</button></div>
+  <div class="kpis"><div class="kpi ny"><b>${cnt('ny')}</b>ผู้ตอบ ปีใหม่</div><div class="kpi xm"><b>${cnt('xm')}</b>ผู้ตอบ คริสต์มาส</div></div>
+  <p class="note">ข้อมูล ณ ${new Date().toLocaleString('th-TH')}</p></div><section id="rep" class="${ev}">
+  <div class="head">ผลการวิเคราะห์ข้อมูล<br>การสอบถามความพึงพอใจ/ความคิดเห็น<br>ในการจัด${e.proj}/${e.name}<br>โรงเรียนองครักษ์ ปีการศึกษา 2569</div>`;
+  if(!N){$('app').innerHTML=h+'<p>ยังไม่มีผู้ตอบกิจกรรมนี้</p></section>';return}
+
+  const pct=c=>(c*100/N).toFixed(2),bySex=s=>R.filter(r=>r.sex==s).length;
+  h+=`<h3>ส่วนที่ 1 ข้อมูลผู้ตอบแบบประเมิน (${N} คน)</h3>`+table(
+    tr(['สถานะ',...SEX,'รวม','ร้อยละ'],'th')+
+    ROLES.map(o=>{const g=R.filter(r=>r.role==o);return tr([o,...SEX.map(s=>g.filter(r=>r.sex==s).length),g.length,pct(g.length)])}).join('')+
+    tr(['รวม',...SEX.map(bySex),N,'100.00'],'td','sum')+
+    tr(['ร้อยละ',...SEX.map(s=>pct(bySex(s))),'100.00','']));
+
+  h+=`<h3>ส่วนที่ 2 ผลการประเมินความคิดเห็น</h3>`;
+  let i=0,all=[],sum=[],body=tr(['รายการประเมิน','x̄','S.D.','ผลการประเมิน'],'th');
+  e.sec.forEach(s=>{let sv=[];body+=`<tr><th colspan="4" style="text-align:left">${s[0]}</th></tr>`;
+    s[1].forEach(q=>{const k=i,v=R.map(r=>+(r.a||[])[k]||0);i++;sv.push(...v);body+=tr([i+'. '+q,...stat(v)])});
+    all.push(...sv);const st=stat(sv);sum.push([s[0],st]);body+=tr(['รวม'+s[0],...st],'td','sum')});
+  const T=stat(all);h+=table(body+tr(['<b>รวมทุกด้าน</b>',...T],'td','sum'));
+
+  const cmp=(list,f)=>table(tr(['กลุ่ม','จำนวน','x̄','S.D.','ผลการประเมิน'],'th')+list.map(o=>{const g=R.filter(r=>f(r)==o);return tr([o,g.length,...stat(g.flatMap(r=>(r.a||[]).map(Number)))])}).join(''));
+  h+='<h3>เปรียบเทียบตามสถานะผู้ตอบ</h3>'+cmp(ROLES,r=>r.role);
+  h+='<h3>เปรียบเทียบตามเพศ</h3>'+cmp(SEX,r=>r.sex);
+
+  const best=sum.filter(x=>x[1][0]!='-').sort((a,b)=>b[1][0]-a[1][0]);
+  const o=(sum.find(x=>x[0].includes('วัตถุประสงค์'))||['',['-','-','-']])[1];
+  h+=`<h3>สรุปผลการวิเคราะห์</h3><p>ผู้ตอบแบบประเมินทั้งหมด ${N} คน ความพึงพอใจภาพรวมอยู่ในระดับ${T[2]} (x̄ = ${T[0]}, S.D. = ${T[1]})`+
+  (best.length?` ด้านที่มีค่าเฉลี่ยสูงสุดคือ${best[0][0]} (x̄ = ${best[0][1][0]}) และต่ำสุดคือ${best.at(-1)[0]} (x̄ = ${best.at(-1)[1][0]})`:'')+
+  ` ด้านการบรรลุวัตถุประสงค์อยู่ในระดับ${o[2]} (x̄ = ${o[0]}, S.D. = ${o[1]})</p>
+  <h3>ส่วนที่ 3 ข้อเสนอแนะ</h3><ul>${R.filter(r=>String(r.com??'').trim()).map(r=>`<li>${esc(r.com)} (${esc(r.role)})</li>`).join('')||'<li>ไม่มีข้อเสนอแนะ</li>'}</ul>
+  <p class="note">เกณฑ์แปลผล: 4.51–5.00 มากที่สุด, 3.51–4.50 มาก, 2.51–3.50 ปานกลาง, 1.51–2.50 น้อย, 1.00–1.50 น้อยที่สุด</p></section>`;
+  $('app').innerHTML=h;
+}
 
 function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
 function word(){dl(new Blob(['\ufeff<meta charset="utf-8"><style>body{font-family:"TH Sarabun New";font-size:16pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #000;padding:3px}.head{text-align:center;font-weight:bold}</style>'+$('rep').innerHTML],{type:'application/msword'}),'สรุปผล_'+EV[ev].name+'.doc')}
 function csv(){const qs=EV[ev].sec.flatMap(s=>s[1]),R=rows.filter(r=>r.ev==ev);
   const L=[['เวลา','เพศ','สถานะ',...qs.map((_,i)=>'ข้อ'+(i+1)),'ข้อเสนอแนะ'],...R.map(r=>[r.time,r.sex,r.role,...qs.map((_,i)=>(r.a||[])[i]??''),r.com])]
-   .map(a=>a.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(','));
+    .map(a=>a.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(','));
   dl(new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}),'ผลประเมิน_'+EV[ev].name+'.csv')}
 
 /* ===== เริ่มทำงาน ===== */
 if(!API)$('cfg').classList.remove('hide');
+$('app').addEventListener('change',e=>{const q=e.target.closest('.q');if(q)q.classList.remove('miss')});
 draw();status();flush();
 setInterval(flush,15000);
 addEventListener('online',flush);
