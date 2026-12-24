@@ -38,7 +38,7 @@ sec:[['ด้านสถานที่และการอำนวยคว�
 ['ด้านภาพรวม',['ความพึงพอใจในภาพรวมของกิจกรรม']]]}};
 const ROLES=['ผู้บริหาร','ครู','นักเรียน'],SEX=['ชาย','หญิง'];
 // วางลิงก์เว็บแอป Apps Script (ลงท้ายด้วย /exec) ระหว่างเครื่องหมาย ' '
-const API='';
+const API='https://script.google.com/macros/s/AKfycbx-cuatgZPTnDVStuhbUlO_vZLWLBbv0WBna5dXkG2Kv6HxsyheiAKOLwknyrA-h07wSg/exec';
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 let ev='xm',cur='f',rows=[];
 async function call(fn,arg){if(!API)throw 0;const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,arg})});const j=await r.json();if(!j.ok)throw 0;return j.data}
