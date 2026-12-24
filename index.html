@@ -81,7 +81,7 @@ tr.sum td{background:#f6faf8;font-weight:700}
 </header>
 <main>
 <nav><button id="nf" onclick="page('f')">📝 ตอบแบบประเมิน</button><button id="na" onclick="page('a')">📊 สรุปผล (แอดมิน)</button></nav>
-<div id="cfg" class="qbar hide">⚠️ ยังไม่ได้ใส่ลิงก์ API ในไฟล์ (const API='https://script.google.com/macros/s/AKfycbx-cuatgZPTnDVStuhbUlO_vZLWLBbv0WBna5dXkG2Kv6HxsyheiAKOLwknyrA-h07wSg/exec') กรุณาแจ้งผู้ดูแลระบบ</div>
+⚠️ ยังไม่ได้ใส่ลิงก์ API ในไฟล์ กรุณาแจ้งผู้ดูแลระบบ
 <div id="qbar" class="qbar hide"></div>
 <div id="app"></div>
 </main>
@@ -103,8 +103,7 @@ sec:[['ด้านสถานที่และการอำนวยคว�
 const ROLES=['ผู้บริหาร','ครู','นักเรียน'],SEX=['ชาย','หญิง'];
 
 // ===== วางลิงก์เว็บแอป Apps Script (ลงท้ายด้วย /exec) ระหว่างเครื่องหมาย ' ' =====
-const API='';
-
+const API='https://script.google.com/macros/s/AKfycbx-cuatgZPTnDVStuhbUlO_vZLWLBbv0WBna5dXkG2Kv6HxsyheiAKOLwknyrA-h07wSg/exec';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
